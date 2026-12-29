@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>FreeCloudPhone — Personal Android Cloud</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--line:#263552;--text:#eef4ff;--muted:#9aabc7;--blue:#6ea8fe;--green:#55d6a1;--red:#ff7d8d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1c3763 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:650}
+.app{display:flex;min-height:100vh}.side{width:245px;padding:25px 17px;border-right:1px solid var(--line);background:#0c1426;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6ea8fe,#8c78ff);display:grid;place-items:center;color:#081225;font-size:20px}
+.nav{display:grid;gap:7px}.nav a{color:var(--muted);text-decoration:none;padding:11px 12px;border-radius:10px}.nav a.active,.nav a:hover{background:#1b2944;color:white}.side-note{margin-top:auto;color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:13px;padding:13px}
+main{flex:1;min-width:0;padding:30px clamp(16px,4vw,48px) 45px;max-width:1500px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.top h1{font-size:clamp(25px,4vw,34px);margin:4px 0}.sub{color:var(--muted);margin:0}.pill{border:1px solid #31523f;color:#8ce7bc;background:#102b27;border-radius:30px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.notice{padding:14px 16px;border:1px solid #66532a;background:#2a2416;color:#f6dca0;border-radius:14px;margin-bottom:22px}.notice strong{color:#fff0c2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}.stat,.panel,.device{background:linear-gradient(160deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:17px}.stat{padding:17px}.stat span{display:block;color:var(--muted);font-size:13px}.stat b{display:block;font-size:25px;margin-top:5px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 13px}.section-head h2{font-size:19px;margin:0}.primary{background:var(--blue);color:#071326}.secondary{background:#24334f;color:#eaf1ff}.devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.device{padding:17px}.device-top{display:flex;justify-content:space-between;align-items:center}.android{width:42px;height:42px;border-radius:13px;background:#193c34;color:#78e5ae;display:grid;place-items:center;font-size:22px}.device h3{margin:13px 0 2px;font-size:16px}.device small{color:var(--muted)}.state{font-size:11px;color:#8ce7bc;background:#102b27;border-radius:20px;padding:5px 8px}.state.off{color:#bdc7d8;background:#273247}.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.meta div{background:#0c1425;border-radius:10px;padding:9px}.meta span{display:block;color:var(--muted);font-size:11px}.meta b{font-size:13px}.actions{display:flex;gap:8px}.actions button{flex:1;padding:9px;font-size:12px}.empty{border:1px dashed #40516f;border-radius:16px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+.panel{padding:18px;margin-top:24px}.panel h2{font-size:17px;margin:0 0 8px}.panel p{color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.step{background:#0d1628;border-radius:12px;padding:13px}.step b{display:block;margin-bottom:5px}.step span{color:var(--muted);font-size:13px}
+footer{color:#72829d;font-size:12px;margin-top:25px}
+.modal{position:fixed;inset:0;background:#050914c9;display:none;place-items:center;padding:18px}.modal.show{display:grid}.dialog{width:min(100%,420px);background:#121c30;border:1px solid var(--line);border-radius:18px;padding:20px}.dialog h2{margin:0 0 14px}.field{display:grid;gap:6px;margin:12px 0}.field label{color:var(--muted);font-size:13px}.field input,.field select{width:100%;background:#0b1426;color:white;border:1px solid var(--line);padding:11px;border-radius:10px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:720px){.side{display:none}main{padding-top:22px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.steps{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo">✦</div> FreeCloudPhone</div>
+  <nav class="nav"><a class="active" href="#dashboard">▦ &nbsp; Tổng quan</a><a href="#devices">▣ &nbsp; Thiết bị Android</a><a href="#guide">☷ &nbsp; Hướng dẫn</a></nav>
+  <div class="side-note"><b>Bản giao diện thử nghiệm</b><br><br>Ứng dụng hiện chạy trên trình duyệt. Chưa kết nối máy chủ Android thật.</div>
+</aside>
+<main id="dashboard">
+  <div class="top"><div><div class="eyebrow">PERSONAL ANDROID CLOUD</div><h1>Xin chào 👋</h1><p class="sub">Quản lý các thiết bị Android của bạn tại một nơi.</p></div><div class="pill">● Chế độ Demo</div></div>
+  <div class="notice"><strong>Lưu ý:</strong> Đây là bản dashboard mô phỏng để thử giao diện. Nút thêm/xóa và trạng thái được lưu trên trình duyệt này; chưa thể khởi động Android, cài APK hoặc dùng Play Store.</div>
+  <section class="stats">
+    <div class="stat"><span>Tổng thiết bị</span><b id="total">2</b></div>
+    <div class="stat"><span>Đang bật (mô phỏng)</span><b id="running">1</b></div>
+    <div class="stat"><span>Lưu trữ</span><b>Local demo</b></div>
+  </section>
+  <section id="devices">
+    <div class="section-head"><h2>Thiết bị của tôi</h2><button class="primary" id="addBtn">＋ Thêm thiết bị</button></div>
+    <div class="devices" id="deviceList"></div>
+  </section>
+  <section class="panel" id="guide">
+    <h2>Tiếp theo cần làm gì?</h2>
+    <p>Để biến giao diện này thành dịch vụ cloud Android thật, cần có máy chủ chạy Android và hệ thống truyền hình ảnh + thao tác cảm ứng tới iPhone.</p>
+    <div class="steps">
+      <div class="step"><b>01 · Dashboard</b><span>Giao diện quản lý thiết bị — bản này đã có.</span></div>
+      <div class="step"><b>02 · Android host</b><span>Cần máy chủ Linux đủ tài nguyên để chạy Android.</span></div>
+      <div class="step"><b>03 · Kết nối từ xa</b><span>Tích hợp luồng hình ảnh, cảm ứng, bàn phím và lưu dữ liệu.</span></div>
+    </div>
+  </section>
+  <footer>FreeCloudPhone · Prototype v1.0 · Không nhập mật khẩu hoặc thông tin riêng tư vào bản demo.</footer>
+</main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog"><h2 id="modalTitle">Thêm thiết bị demo</h2>
+  <div class="field"><label for="deviceName">Tên thiết bị</label><input id="deviceName" maxlength="28" placeholder="Ví dụ: Android cá nhân"></div>
+  <div class="field"><label for="androidVersion">Phiên bản Android (nhãn mô phỏng)</label><select id="androidVersion"><option>Android 14</option><option>Android 13</option><option>Android 12</option><option>Android 11</option></select></div>
+  <div class="dialog-actions"><button class="secondary" id="cancelBtn">Hủy</button><button class="primary" id="saveBtn">Thêm</button></div>
+ </div>
+</div>
+<script>
+const KEY='fcp_devices_v1';
+const initial=[{id:1,name:'Android cá nhân 01',version:'Android 14',on:true},{id:2,name:'Android cá nhân 02',version:'Android 13',on:false}];
+let devices;
+try{devices=JSON.parse(localStorage.getItem(KEY))||initial}catch(e){devices=initial}
+const list=document.getElementById('deviceList');
+function persist(){localStorage.setItem(KEY,JSON.stringify(devices));render()}
+function render(){
+ document.getElementById('total').textContent=devices.length;
+ document.getElementById('running').textContent=devices.filter(d=>d.on).length;
+ list.innerHTML='';
+ if(!devices.length){list.innerHTML='<div class="empty">Chưa có thiết bị demo nào.<br>Chọn “Thêm thiết bị” để tạo một thẻ mới.</div>';return}
+ devices.forEach(d=>{
+  const card=document.createElement('article');card.className='device';
+  card.innerHTML=`<div class="device-top"><div class="android">▣</div><span class="state ${d.on?'':'off'}">${d.on?'● Đang bật':'○ Đã tắt'}</span></div><h3></h3><small></small><div class="meta"><div><span>Hệ điều hành</span><b class="version"></b></div><div><span>Trạng thái</span><b>${d.on?'Hoạt động demo':'Tạm dừng demo'}</b></div></div><div class="actions"><button class="secondary toggle">${d.on?'Tắt':'Bật'}</button><button class="secondary remove">Xóa</button></div>`;
+  card.querySelector('h3').textContent=d.name;card.querySelector('small').textContent='ID: FCP-'+String(d.id).padStart(3,'0');card.querySelector('.version').textContent=d.version;
+  card.querySelector('.toggle').addEventListener('click',()=>{d.on=!d.on;persist()});
+  card.querySelector('.remove').addEventListener('click',()=>{if(confirm('Xóa thẻ thiết bị demo này?')){devices=devices.filter(x=>x.id!==d.id);persist()}});
+  list.appendChild(card);
+ });
+}
+const modal=document.getElementById('modal');
+document.getElementById('addBtn').onclick=()=>{document.getElementById('deviceName').value='';modal.classList.add('show');document.getElementById('deviceName').focus()};
+document.getElementById('cancelBtn').onclick=()=>modal.classList.remove('show');
+document.getElementById('saveBtn').onclick=()=>{const name=document.getElementById('deviceName').value.trim();if(!name){alert('Bạn hãy nhập tên thiết bị.');return}devices.push({id:Date.now(),name,version:document.getElementById('androidVersion').value,on:false});persist();modal.classList.remove('show')};
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+render();
+</script>
+</body>
+</html>
